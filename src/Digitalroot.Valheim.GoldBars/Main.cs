@@ -22,6 +22,7 @@ namespace Digitalroot.Valheim.GoldBars
     public static Main Instance;
 
     public static ConfigEntry<int> NexusId;
+    public static ConfigEntry<int> CoinPileCoinCount;
     public static ConfigEntry<int> CoinPilePieceComfort;
     public static ConfigEntry<int> GoldStackPieceComfort;
 
@@ -42,6 +43,7 @@ namespace Digitalroot.Valheim.GoldBars
       #endif
       Log.Trace(Main.Instance, $"{Main.Namespace}.{MethodBase.GetCurrentMethod()?.DeclaringType?.Name}.{MethodBase.GetCurrentMethod()?.Name}");
       NexusId = Config.Bind("General", "NexusID", 1448, new ConfigDescription("Nexus mod ID for updates", null, new ConfigurationManagerAttributes { IsAdminOnly = false, Browsable = false, ReadOnly = true }));
+      CoinPileCoinCount = Config.Bind("General", "CoinPileCoinCount", 999, new ConfigDescription("Coins required to craft one Coin Pile", new AcceptableValueRange<int>(1, int.MaxValue), new ConfigurationManagerAttributes { IsAdminOnly = true }));
       CoinPilePieceComfort = Config.Bind("General", "CoinPilePieceComfort", 1, new ConfigDescription("Coin Pile Comfort Level", null, new ConfigurationManagerAttributes { IsAdminOnly = true }));
       GoldStackPieceComfort = Config.Bind("General", "GoldStackPieceComfort", 2, new ConfigDescription("Gold Stack Comfort Level", null, new ConfigurationManagerAttributes { IsAdminOnly = true }));
     }
@@ -86,7 +88,7 @@ namespace Digitalroot.Valheim.GoldBars
         {
           new RequirementConfig
           {
-            Item = "Coins", Amount = 200
+            Item = "Coins", Amount = CoinPileCoinCount.Value
           }
         }
       }));
@@ -96,7 +98,7 @@ namespace Digitalroot.Valheim.GoldBars
     {
       CustomRecipe coinRecipe = new CustomRecipe(new RecipeConfig
       {
-        Amount = 200, Item = "Coins", // Name of the item prefab to be crafted
+        Amount = CoinPileCoinCount.Value, Item = "Coins", // Name of the item prefab to be crafted
         Name = "PileToCoins"
         , Requirements = new[] // Resources and amount needed for it to be crafted
         {
@@ -143,7 +145,7 @@ namespace Digitalroot.Valheim.GoldBars
                                           {
                                             PieceTable = "_HammerPieceTable", CraftingStation = "", Enabled = true, Requirements = new[]
                                             {
-                                              new RequirementConfig { Item = "Coins", Amount = 200, Recover = true },
+                                              new RequirementConfig { Item = "Coins", Amount = CoinPileCoinCount.Value, Recover = true },
                                             }
                                           })
       {
